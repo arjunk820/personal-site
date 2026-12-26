@@ -12,7 +12,7 @@ export default function ExperienceCard({
   draft,
 }: Experience) {
   return (
-    <article className="group relative grid gap-x-10 gap-y-4 border-t border-line-soft py-9 md:grid-cols-[10rem_1fr]">
+    <article className="group relative grid gap-x-10 gap-y-4 border-t border-line-soft py-9 md:grid-cols-[12rem_1fr]">
       {/* Period rail — reads as a timeline on desktop, an eyebrow on mobile. */}
       <div className="md:pt-1">
         <p className="label whitespace-nowrap transition-colors group-hover:text-signal">{period}</p>
@@ -25,12 +25,12 @@ export default function ExperienceCard({
           {draft && <DraftBadge />}
         </div>
         <p className="mt-1 font-mono text-sm text-signal">{company}</p>
-        {context && <p className="mt-3 text-sm italic text-fg-faint">{context}</p>}
+        {context && <p className="mt-3 text-sm text-fg-faint">{context}</p>}
 
-        <ul className="mt-5 space-y-3">
+        <ul className="mt-5 max-w-[62ch] space-y-3">
           {description.map((item, i) => (
-            <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-fg-muted">
-              <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-line" />
+            <li key={i} className="flex gap-3 leading-relaxed text-fg-muted">
+              <span aria-hidden className="mt-3 h-px w-3 shrink-0 bg-fg-faint" />
               <span>{item}</span>
             </li>
           ))}
@@ -41,7 +41,7 @@ export default function ExperienceCard({
             {tags.map((t) => (
               <span
                 key={t}
-                className="rounded border border-line-soft px-2 py-1 font-mono text-[11px] text-fg-faint"
+                className="rounded border border-line-soft px-2 py-1 font-mono text-xs text-fg-faint"
               >
                 {t}
               </span>

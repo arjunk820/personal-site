@@ -17,8 +17,19 @@ export interface Experience {
 // Newest first.
 export const experiences: Experience[] = [
   {
+    company: "Adé AI",
+    role: "Forward Deployed Software Engineer",
+    period: "Sep. 2026 – Present",
+    context: "AI engineering services for enterprises and startups.",
+    description: [
+      "Build AI agents for clients, along with the evals that show they are reliable enough to depend on.",
+      "Developed an eval approach that needs no client production data: synthetic cases weighted toward edge cases, must-pass safeguards, and scorers checked against planted defects.",
+    ],
+    tags: ["Agents", "Evals", "Synthetic data", "LLM judges"],
+  },
+  {
     company: "Codes Health",
-    role: "Software Engineer",
+    role: "Founding Engineer",
     period: "Mar. 2026 – Jul. 2026",
     location: "New York, NY",
     context: "The modern medical record retrieval engine.",
@@ -36,7 +47,7 @@ export const experiences: Experience[] = [
     location: "Portland, ME",
     context: "Global payments platform processing billions in transaction volume.",
     description: [
-      "Led development of an auto-adjudication API processing 15K insurance claims/day, improving date-of-service accuracy from 70% → 85% and eliminating millions of manual reviews annually — work that earned the 2026 BIG Innovation Award.",
+      "Led development of an auto-adjudication API processing 15K insurance claims/day, improving date-of-service accuracy from 70% → 85% and helping eliminate manual review for 3.6M claims a year — work that earned the 2026 BIG Innovation Award.",
       "Enabled distributed model training across EKS, AKS, and SageMaker using autoscaling Kubernetes infrastructure (Karpenter, Ray) to orchestrate CPU/GPU workloads.",
       "Implemented an end-to-end observability stack with Helm, Kubernetes, and ArgoCD, delivering visibility across all environments for services supporting millions of customers — executed 3× faster than comparable organization initiatives.",
       "Led company-wide trainings on building AI applications with RAG and multi-agent workflows, equipping technical and non-technical teams to securely integrate AI into internal workflows; trained over 200 engineers across multiple departments.",

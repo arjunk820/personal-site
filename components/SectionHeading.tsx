@@ -14,7 +14,7 @@ export default function SectionHeading({ eyebrow, title, description }: SectionH
         <span className="h-px w-6 bg-signal/60" />
         <span className="label text-signal">{eyebrow}</span>
       </div>
-      <h2 className="display mt-4 text-4xl text-fg sm:text-5xl">{title}</h2>
+      <h2 className="display mt-4 text-balance text-4xl text-fg sm:text-5xl">{title}</h2>
       {description && (
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-muted">{description}</p>
       )}

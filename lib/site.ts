@@ -4,24 +4,40 @@
  */
 export const site = {
   name: "Arjun Kantamsetty",
-  role: "Software Engineer",
-  // TODO: confirm — resume lists no home base; this is where Codes Health was.
+  role: "Forward Deployed Software Engineer",
+  company: "Adé\u00a0AI", // non-breaking space keeps the name on one line
   location: "New York, NY",
   email: "arjunkan2003@gmail.com",
 
-  // One-line positioning, used in the hero and as the meta description.
-  tagline: "Passionate about turning ambiguous problems into real software.",
+  // Plain facts, used in the hero, the meta description and the link-preview card.
+  intro:
+    "I build custom AI for enterprises and startups. Before this, I worked on insurance claims, medical records and factory compliance.",
 
-  url: "https://arjunkantamsetty.me",
+  // The bare domain redirects to www, so link previews and canonicals use www.
+  url: "https://www.arjunkantamsetty.me",
 
   links: {
     github: "https://github.com/arjunk820",
+    x: "https://x.com/onetoarjun",
     linkedin: "https://linkedin.com/in/arjun-kantamsetty-820",
     soundcloud: "", // TODO: add SoundCloud URL
     instagram: "", // TODO: add Instagram URL
-    resume: "", // TODO: copy the PDF into /public and point here, e.g. "/arjun-kantamsetty-resume.pdf"
   },
 } as const;
+
+/** Engineering profiles, in display order. */
+export const profiles = [
+  { label: "x", url: site.links.x },
+  { label: "github", url: site.links.github },
+  { label: "linkedin", url: site.links.linkedin },
+];
+
+/** Proof points under the hero. Each one is backed by an entry in experience.ts or projects.ts. */
+export const highlights = [
+  { value: "15K / day", label: "insurance claims processed by the auto-adjudication API I led at WEX" },
+  { value: "200+", label: "engineers trained on building AI applications" },
+  { value: "1st place", label: "World Labs × Lovable hackathon, for SynthGrasp" },
+];
 
 export const education = {
   school: "Tufts University",
@@ -38,7 +54,7 @@ export const stack: Array<{ group: string; items: string[] }> = [
   },
   {
     group: "AI & ML",
-    items: ["LangGraph", "LangChain", "Hugging Face", "Ray", "SageMaker", "RAG", "Multi-agent"],
+    items: ["LangGraph", "LangChain", "Hugging Face", "Ray", "SageMaker", "RAG", "Multi-agent", "Evals"],
   },
   {
     group: "Infrastructure",

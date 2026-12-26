@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "DJ",
+  alternates: { canonical: "/dj" },
   description: "Open-format DJ sets, mixes, and dates.",
 };
 
@@ -43,7 +44,7 @@ export default function DJPage() {
 
         <Reveal delay={160}>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-fg-muted sm:text-2xl">
-            I mix and listen to everything — no genre lane, no set list I won&apos;t abandon
+            I mix and listen to everything — no genre lane, no set list I won’t abandon
             two tracks in if the room wants something else.
           </p>
         </Reveal>
@@ -82,7 +83,7 @@ export default function DJPage() {
         <Reveal delay={360}>
           <Link
             href="/"
-            className="group mt-20 inline-flex items-center gap-2 font-mono text-sm text-fg-faint transition-colors hover:text-fg"
+            className="group mt-20 inline-flex items-center gap-2 py-2 font-mono text-sm text-fg-faint transition-colors hover:text-fg"
           >
             <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">
               ←

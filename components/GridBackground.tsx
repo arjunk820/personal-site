@@ -70,7 +70,7 @@ export default function GridBackground() {
 
       {/* Amber glow behind the hero. */}
       <div
-        className="absolute -top-56 left-1/2 h-[42rem] w-[70rem] -translate-x-1/2 animate-drift rounded-full opacity-[0.16] blur-[120px]"
+        className="absolute -top-56 left-[calc(50%-35rem)] h-[42rem] w-[70rem] rounded-full opacity-[0.16] blur-[120px]"
         style={{ background: "radial-gradient(circle, #FFB84D 0%, transparent 68%)" }}
       />
 

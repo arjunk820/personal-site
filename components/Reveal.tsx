@@ -10,44 +10,49 @@ interface RevealProps {
 }
 
 /**
- * Fades content up the first time it scrolls into view. Falls back to
- * rendering visible immediately when reduced motion is requested or when
- * IntersectionObserver is unavailable.
+ * Fades content up. Anything on screen at load plays a CSS entrance straight
+ * from the server HTML; anything below the fold is hidden after mount and
+ * revealed on scroll. Content therefore never depends on JavaScript to be
+ * visible, and reduced motion skips both paths.
  */
 export default function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [state, setState] = useState<"initial" | "hidden" | "shown">("initial");
 
   useEffect(() => {
     const el = ref.current;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (!el || reduced || typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
-    );
+    // The first callback reports where the element starts; later ones report scrolling.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setState((s) => (s === "hidden" ? "shown" : s));
+        observer.disconnect();
+      } else if (entry.boundingClientRect.top > 0) {
+        setState("hidden");
+      }
+    });
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const motion = {
+    initial: "motion-safe:animate-fade-up",
+    hidden: "translate-y-4 opacity-0 print:translate-y-0 print:opacity-100",
+    shown:
+      "translate-y-0 opacity-100 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+  }[state];
+
   return (
     <div
       ref={ref}
-      className={`${className} transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-        shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-      }`}
-      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+      className={`${className} ${motion}`}
+      style={
+        state === "initial"
+          ? { animationDelay: `${delay}ms` }
+          : { transitionDelay: state === "shown" ? `${delay}ms` : "0ms" }
+      }
     >
       {children}
     </div>

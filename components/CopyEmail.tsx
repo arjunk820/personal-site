@@ -3,13 +3,7 @@
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
-interface CopyEmailProps {
-  /** "solid" for the primary CTA, "ghost" for secondary placements. */
-  variant?: "solid" | "ghost";
-  className?: string;
-}
-
-export default function CopyEmail({ variant = "solid", className = "" }: CopyEmailProps) {
+export default function CopyEmail() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -29,22 +23,26 @@ export default function CopyEmail({ variant = "solid", className = "" }: CopyEma
     }
   };
 
-  const base =
-    "group inline-flex items-center gap-3 rounded-lg px-6 py-3.5 font-mono text-sm transition-colors";
-  const styles =
-    variant === "solid"
-      ? "bg-signal text-ink hover:bg-signal-soft"
-      : "border border-line text-fg hover:border-signal/60 hover:text-signal";
-
   return (
-    <button onClick={copy} className={`${base} ${styles} ${className}`}>
-      <span>{copied ? "copied to clipboard" : site.email}</span>
-      <span aria-hidden className="opacity-60 transition-transform group-hover:translate-x-0.5">
-        {copied ? "✓" : "⧉"}
-      </span>
+    <div className="relative">
+      <button
+        type="button"
+        onClick={copy}
+        className="inline-flex items-center gap-3 rounded-lg bg-signal px-6 py-3.5 font-mono text-sm text-ink transition-colors hover:bg-signal-soft"
+      >
+        <span className="sr-only">Copy email address</span>
+        {/* Both labels share one grid cell so the button keeps its width when they swap. */}
+        <span className="grid text-left">
+          <span className={`[grid-area:1/1] ${copied ? "invisible" : ""}`}>{site.email}</span>
+          <span className={`[grid-area:1/1] ${copied ? "" : "invisible"}`}>copied to clipboard</span>
+        </span>
+        <span aria-hidden className="w-4 text-center opacity-60">
+          {copied ? "✓" : "⧉"}
+        </span>
+      </button>
       <span className="sr-only" role="status">
         {copied ? "Email copied to clipboard" : ""}
       </span>
-    </button>
+    </div>
   );
 }

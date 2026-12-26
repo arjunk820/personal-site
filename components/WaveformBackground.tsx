@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const BARS = 72;
 
 /**
  * Animated spectrum-analyser backdrop for DJ mode. Purely decorative — it is
- * not driven by audio. Freezes as a static frame under reduced motion.
+ * not driven by audio. Shows a still frame when paused or under reduced motion.
  */
 export default function WaveformBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const time = useRef(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -18,26 +20,10 @@ export default function WaveformBackground() {
 
     let width = 0;
     let height = 0;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
-    let t = 0;
 
     const draw = () => {
+      const t = time.current;
       ctx.clearRect(0, 0, width, height);
 
       const gap = 4;
@@ -62,26 +48,51 @@ export default function WaveformBackground() {
         ctx.fillStyle = grad;
         ctx.fillRect(x, centerY - h, barWidth, h * 2);
       }
-
-      if (!reduced) {
-        t += 0.016;
-        frame = requestAnimationFrame(draw);
-      }
     };
 
-    draw();
+    // Setting canvas.width clears it, so a still frame has to be redrawn on resize.
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const tick = () => {
+      time.current += 0.016;
+      draw();
+      frame = requestAnimationFrame(tick);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    const still = paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) frame = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("resize", resize);
-      if (frame) cancelAnimationFrame(frame);
+      cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [paused]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-0"
-    />
+    <>
+      <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-0" />
+      <div className="absolute inset-x-0 top-20 z-20 mx-auto flex max-w-6xl justify-end px-5 motion-reduce:hidden sm:px-8">
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          className="py-1.5 font-mono text-xs text-fg-muted transition-colors hover:text-fg"
+        >
+          {paused ? "play visuals" : "pause visuals"}
+        </button>
+      </div>
+    </>
   );
 }

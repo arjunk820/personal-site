@@ -23,25 +23,25 @@ export const metadata: Metadata = {
     default: `${site.name} — ${site.role}`,
     template: `%s — ${site.name}`,
   },
-  description: site.tagline,
-  icons: { icon: "/images/arjun.png" },
+  description: site.intro,
   openGraph: {
     type: "website",
     url: site.url,
     title: `${site.name} — ${site.role}`,
-    description: site.tagline,
+    description: site.intro,
     siteName: site.name,
   },
   twitter: {
+    creator: "@onetoarjun",
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
-    description: site.tagline,
+    description: site.intro,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"

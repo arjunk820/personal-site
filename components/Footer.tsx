@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 
 const social = [
+  { label: "X", url: site.links.x },
   { label: "GitHub", url: site.links.github },
   { label: "LinkedIn", url: site.links.linkedin },
   { label: "SoundCloud", url: site.links.soundcloud },
@@ -14,14 +15,14 @@ export default function Footer() {
         <p className="font-mono text-xs text-fg-faint">
           © {new Date().getFullYear()} {site.name} — built with Next.js
         </p>
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <div className="flex flex-wrap gap-x-6 gap-y-1">
           {social.map((l) => (
             <a
               key={l.label}
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-fg-muted transition-colors hover:text-signal"
+              className="py-1.5 font-mono text-xs text-fg-muted transition-colors hover:text-signal"
             >
               {l.label}
             </a>
