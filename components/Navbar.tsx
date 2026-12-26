@@ -9,7 +9,6 @@ const sections = [
   { href: "/#work", label: "work" },
   { href: "/#writing", label: "writing" },
   { href: "/#experience", label: "experience" },
-  { href: "/#stack", label: "stack" },
   { href: "/#contact", label: "contact" },
 ];
 

@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-line-soft bg-ink/60">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="font-mono text-xs text-fg-faint">
-          © {new Date().getFullYear()} {site.name} — built with Next.js
+          © {new Date().getFullYear()} {site.name}
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-1">
           {social.map((l) => (

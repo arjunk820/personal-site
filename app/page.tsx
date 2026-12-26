@@ -11,7 +11,7 @@ import CopyEmail from "@/components/CopyEmail";
 import { projects } from "@/lib/projects";
 import { writing } from "@/lib/writing";
 import { experiences } from "@/lib/experience";
-import { site, stack, education, highlights, profiles } from "@/lib/site";
+import { site, education, highlights, profiles } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -46,7 +46,7 @@ export default function Home() {
                 <Link href="/#writing" className={inlineLink}>
                   write about evals
                 </Link>
-                , build RL algorithms from scratch and{" "}
+                , build RL algorithms from scratch, read up on AI safety and{" "}
                 <Link href="/dj" className={inlineLink}>
                   DJ
                 </Link>
@@ -165,30 +165,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Stack ────────────────────────────────────────────── */}
-        <section id="stack" className="py-14 sm:py-20">
-          <SectionHeading eyebrow="04 / toolkit" title="What I reach for" />
-          <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-            {stack.map((group, i) => (
-              <Reveal key={group.group} delay={i * 60} className="bg-ink-soft">
-                <div className="h-full p-7">
-                  <h3 className="label text-signal">{group.group}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded border border-line-soft bg-ink-raised px-2.5 py-1 font-mono text-[12px] text-fg-muted"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
         {/* ── DJ teaser ────────────────────────────────────────── */}
         <section className="py-14 sm:py-20">
           <Reveal>
@@ -201,10 +177,10 @@ export default function Home() {
                 className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_35%,rgba(255,0,255,0.10)_50%,rgba(0,255,255,0.10)_65%,transparent_80%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               />
               <div className="relative">
-                <p className="label">05 / off the clock</p>
+                <p className="label">04 / off the clock</p>
                 <h2 className="display mt-3 text-3xl text-fg sm:text-4xl">I also DJ.</h2>
                 <p className="mt-3 max-w-xl text-fg-muted">
-                  Open-format — I’ll play anything if the room earns it.
+                  Open-format.
                 </p>
               </div>
               <span className="relative shrink-0 font-mono text-sm text-fg-muted transition-colors group-hover:text-fg">
@@ -222,7 +198,7 @@ export default function Home() {
           <Reveal>
             <div className="flex items-center gap-3">
               <span className="h-px w-6 bg-signal/60" />
-              <span className="label text-signal">06 / contact</span>
+              <span className="label text-signal">05 / contact</span>
             </div>
             <h2 className="display mt-4 max-w-3xl text-4xl leading-tight text-fg sm:text-6xl">
               Building something?
