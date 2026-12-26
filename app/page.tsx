@@ -143,7 +143,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="03 / experience"
             title="Where I’ve worked"
-            description="Insurance claims, medical records, manufacturing compliance and API security."
+            description="Insurance claims, medical records and manufacturing compliance."
           />
           <div>
             {experiences.map((exp, i) => (
@@ -153,12 +153,14 @@ export default function Home() {
             ))}
 
             <Reveal>
-              <div className="grid gap-x-10 gap-y-2 border-t border-line-soft py-9 md:grid-cols-[12rem_1fr]">
-                <p className="label whitespace-nowrap">{education.period}</p>
+              <div className="grid gap-x-10 gap-y-4 border-t border-line-soft py-9 md:grid-cols-[12rem_1fr]">
+                <div className="md:pt-1">
+                  <p className="label whitespace-nowrap">{education.period}</p>
+                  <p className="mt-1.5 font-mono text-xs text-fg-faint">{education.location}</p>
+                </div>
                 <div>
                   <h3 className="display text-xl text-fg">{education.school}</h3>
                   <p className="mt-1 text-[15px] text-fg-muted">{education.degree}</p>
-                  <p className="mt-1 font-mono text-xs text-fg-faint">{education.location}</p>
                 </div>
               </div>
             </Reveal>

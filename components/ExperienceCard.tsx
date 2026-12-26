@@ -8,7 +8,6 @@ export default function ExperienceCard({
   location,
   context,
   description,
-  tags,
   draft,
 }: Experience) {
   return (
@@ -35,19 +34,6 @@ export default function ExperienceCard({
             </li>
           ))}
         </ul>
-
-        {tags && tags.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <span
-                key={t}
-                className="rounded border border-line-soft px-2 py-1 font-mono text-xs text-fg-faint"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
     </article>
   );
